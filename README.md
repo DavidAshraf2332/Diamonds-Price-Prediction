@@ -1,5 +1,7 @@
 # Diamonds Price Prediction
 
+[![Validate Diamonds Notebook](https://github.com/DavidAshraf2332/Diamonds-Price-Prediction/actions/workflows/validate-notebook.yml/badge.svg)](https://github.com/DavidAshraf2332/Diamonds-Price-Prediction/actions/workflows/validate-notebook.yml)
+
 A machine learning regression project that predicts diamond prices from carat, cut, color, clarity, depth, table, and physical dimensions.
 
 ## Project overview
