@@ -2,6 +2,10 @@
 
 A machine learning regression project that predicts diamond prices from carat, cut, color, clarity, depth, table, and physical dimensions.
 
+## Project overview
+
+This project explores the diamonds dataset, prepares the data, trains regression models, and compares their performance using standard regression metrics.
+
 ## Dataset
 
 - Original dataset: **53,940 rows**.
@@ -22,7 +26,7 @@ The dataset is stored at `data/diamonds.csv`.
 6. Split the data into training and testing sets (80/20, random state 42).
 7. Preprocess numeric and categorical features with a scikit-learn `ColumnTransformer`.
 8. Train and compare Linear Regression and Random Forest.
-9. Evaluate with MAE, RMSE, and R².
+9. Evaluate models using MAE, RMSE, and R².
 
 Categorical features are one-hot encoded inside each model pipeline. Preprocessing is fitted on the training data to avoid leakage from the test set.
 
@@ -43,7 +47,8 @@ Results from the saved notebook execution on the held-out test set:
 Diamonds-Price-Prediction/
 ├── data/
 │   └── diamonds.csv
-├── diamonds_price_prediction.ipynb
+├── notebooks/
+│   └── diamonds_price_prediction.ipynb
 ├── README.md
 └── requirements.txt
 ```
@@ -54,11 +59,16 @@ From the repository root:
 
 ```bash
 python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS / Linux:
+source .venv/bin/activate
+
 pip install -r requirements.txt
-jupyter notebook diamonds_price_prediction.ipynb
+jupyter notebook notebooks/diamonds_price_prediction.ipynb
 ```
 
-The notebook checks the dataset path and supports execution from the repository root or a `notebooks/` directory.
+The notebook automatically checks both `data/diamonds.csv` and `../data/diamonds.csv`, so it can also be run from the repository root or from the `notebooks/` directory.
 
 ## Libraries
 
