@@ -1,48 +1,57 @@
 # Diamond Price Prediction
 
-A machine-learning regression project that explores diamond attributes and predicts market price from physical measurements and quality characteristics.
+A supervised machine-learning regression project that explores diamond attributes and predicts price from physical measurements and quality characteristics.
 
 ## Project status
 
-The original notebook was reviewed and reorganized into a reproducible workflow. The updated notebook includes data validation, exploratory analysis, preprocessing inside a scikit-learn pipeline, a baseline Linear Regression model, a Random Forest model, and regression evaluation.
+The original notebook has been reorganized into a clearer, reproducible workflow. The notebook includes data validation, exploratory data analysis, preprocessing in scikit-learn pipelines, Linear Regression and Random Forest models, and held-out regression evaluation.
 
-**Important:** Model scores are intentionally not published here until the cleaned workflow has been executed end-to-end and its results verified.
+Model metrics are not published yet: the revised notebook has not been executed end-to-end in this repository, so no performance figures are claimed.
 
 ## Dataset
 
-The project uses the classic diamonds dataset with 53,940 observations and these fields:
+The supplied dataset contains **53,940 rows** and the following fields:
 
 | Column | Description |
 |---|---|
-| carat | Diamond weight |
-| cut | Cut quality category |
-| color | Diamond color grade |
-| clarity | Clarity grade |
-| depth | Total depth percentage |
-| table | Table width percentage |
-| price | Target price |
-| x, y, z | Length, width, and depth in mm |
+| `carat` | Diamond weight |
+| `cut` | Cut quality category |
+| `color` | Diamond color grade |
+| `clarity` | Clarity grade |
+| `depth` | Total depth percentage |
+| `table` | Table width percentage |
+| `price` | Target price |
+| `x`, `y`, `z` | Diamond dimensions in mm |
 
-The supplied CSV also contains an `Unnamed: 0` index-like column. The notebook removes it because it is not a meaningful predictive feature.
+The original CSV also contains an `Unnamed: 0` index-like column, which is removed during loading.
 
-Place the file at `data/diamonds.csv` before running the notebook. The CSV is not committed in this initial repository setup; add the supplied dataset file to that location to make the notebook runnable.
+### Initial data audit
+
+- 53,940 records and 11 columns in the supplied CSV.
+- No missing values were found.
+- No exact duplicate rows were found.
+- 20 rows contain a non-positive value in at least one of `x`, `y`, or `z`. The notebook excludes these rows as invalid physical dimensions before modeling.
+- The remaining modeling dataset therefore contains 53,920 rows, assuming the supplied CSV is unchanged.
+
+**Dataset file required:** place the supplied `diamonds.csv` at `data/diamonds.csv`. The dataset is not currently committed to this repository, so the notebook will raise a clear `FileNotFoundError` until the file is added. This keeps the repository lightweight and avoids publishing a dataset without confirming its redistribution terms.
 
 ## Workflow
 
-1. Load and inspect the data.
-2. Check missing values, duplicates, data types, and invalid dimensions.
-3. Explore distributions and relationships with price.
-4. Split the data into training and test sets.
-5. Apply one-hot encoding to categorical features and scaling to numeric features within a pipeline.
-6. Train Linear Regression and Random Forest regressors.
-7. Compare models using MAE, RMSE, and R² on the held-out test set.
+1. Load the CSV and remove the index-like column.
+2. Inspect data types, missing values, duplicate rows, and invalid dimensions.
+3. Explore price and carat distributions, price versus carat, price by cut, and numeric correlations.
+4. Separate the target (`price`) from the input features and create a reproducible 80/20 train-test split.
+5. Impute missing values, scale numeric features, and one-hot encode categorical features inside a preprocessing pipeline.
+6. Train and compare Linear Regression and Random Forest regressors.
+7. Evaluate with Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R² on the held-out test set.
+8. Review actual-versus-predicted values and the largest absolute prediction errors.
 
 ## Repository structure
 
 ```text
 .
 ├── data/
-│   └── diamonds.csv          # Add the dataset here
+│   └── diamonds.csv                 # Add the supplied dataset here
 ├── notebooks/
 │   └── diamonds_price_prediction.ipynb
 ├── README.md
@@ -64,9 +73,9 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open `notebooks/diamonds_price_prediction.ipynb` and run the cells from top to bottom.
+Open `notebooks/diamonds_price_prediction.ipynb` and run all cells from top to bottom after adding the dataset to `data/diamonds.csv`.
 
-## Tools
+## Tools and libraries
 
 - Python
 - pandas and NumPy
@@ -83,4 +92,4 @@ Open `notebooks/diamonds_price_prediction.ipynb` and run the cells from top to b
 
 ---
 
-This repository is an educational machine-learning project. Predictions are exploratory and should not be treated as professional diamond appraisals.
+This is an educational machine-learning project. Its predictions are exploratory and must not be treated as professional diamond appraisals.
